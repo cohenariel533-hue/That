@@ -1,0 +1,13 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b0a12; }
+    #world-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <canvas id="world-canvas" width="270" height="480" data-layout-allow-overflow></canvas>
+  </div>
+  <script src="assets/world.bundle.js"></script>
+  <script>
+    window.__timelines["world"] = gsap.timeline({ paused: true }).to({}, { duration: 50 });
+  </script>
+</template>

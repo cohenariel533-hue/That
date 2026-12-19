@@ -4,14 +4,19 @@
   "description": "Animation studio for vertical YouTube Shorts (1080x1920, 30fps) built on HyperFrames + GSAP",
   "type": "module",
   "devDependencies": {
+    "@fontsource/press-start-2p": "^5.3.1",
+    "esbuild": "^0.28.2",
     "ffmpeg-static": "^5.3.0",
     "ffprobe-static": "^3.1.0",
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
   },
   "scripts": {
     "doctor": "scripts/hf.sh test-short doctor",
-    "check": "scripts/hf.sh test-short check --safe-zone shorts",
-    "snapshot": "scripts/hf.sh test-short snapshot --at 0.5,1.5,2.5,4.8",
-    "render": "scripts/hf.sh test-short render --quality delivery --fps 30 -o renders/test-short.mp4"
+    "build:part1": "node kit/tools/build.mjs part1",
+    "check:part1": "scripts/hf.sh part1 check --safe-zone shorts",
+    "stills:part1": "scripts/hf.sh part1 snapshot --at 1,6,28,38",
+    "render:part1": "node kit/tools/build.mjs part1 && scripts/hf.sh part1 render --quality delivery --fps 30 -o ../out/part1.mp4",
+    "render:test": "scripts/hf.sh test-short render --quality delivery --fps 30 -o renders/test-short.mp4"
   }
 }

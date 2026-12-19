@@ -1,0 +1,21 @@
+<template>
+  <link rel="stylesheet" href="assets/kit/kit.css" />
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="finish" data-width="1080" data-height="1920">
+    <div id="crt-vignette" class="crt-vignette"></div>
+    <div id="crt-scan" class="crt-scan"></div>
+    <div id="crt-band" class="crt-band"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // a faint rolling bar, like an old TV: one pass every 5 s (finite)
+      for (let i = 0; i < 10; i++) {
+        tl.fromTo("#crt-band", { y: -300 }, { y: 1960, duration: 5, ease: "none", immediateRender: i === 0 }, i * 5);
+      }
+      window.__timelines["finish"] = tl;
+    })();
+  </script>
+</template>

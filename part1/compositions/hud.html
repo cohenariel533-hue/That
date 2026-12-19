@@ -1,0 +1,240 @@
+<template>
+  <link rel="stylesheet" href="assets/kit/kit.css" />
+  <style>
+    @font-face {
+      font-family: "Press Start 2P";
+      src: url("assets/fonts/PressStart2P.woff2") format("woff2");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #root .layer {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <!-- always on -->
+    <div id="h-part" class="clip layer" data-start="0" data-duration="50" data-track-index="0">
+      <div id="h-part-in" class="tag px" style="left: 128px; top: 300px">PART <span class="hl">1</span>/3</div>
+    </div>
+
+    <!-- 0:00 OUT OF BOUNDS -->
+    <div id="h-oob" class="clip layer" data-start="0.35" data-duration="1.62" data-track-index="1">
+      <div id="h-oob-in" class="title px" style="top: 520px; font-size: 72px">
+        <span class="ln">OUT OF</span><span class="ln">BOUNDS</span>
+      </div>
+    </div>
+
+    <!-- 0:02 achievements -->
+    <div id="h-ach1" class="clip layer" data-start="2.2" data-duration="2.78" data-track-index="2">
+      <div id="h-ach1-in" class="ach panel px" style="left: 328px; top: 380px">
+        <div class="ach-icon"><svg class="px-icon" data-art="trophy" width="60" height="60"></svg></div>
+        <div>
+          <div class="ach-label">ACHIEVEMENT UNLOCKED</div>
+          <div class="ach-name">CURED EVERY DISEASE</div>
+        </div>
+      </div>
+    </div>
+    <div id="h-ach2" class="clip layer" data-start="3.2" data-duration="1.78" data-track-index="3">
+      <div id="h-ach2-in" class="ach panel px" style="left: 328px; top: 556px">
+        <div class="ach-icon"><svg class="px-icon" data-art="rocket" width="60" height="60"></svg></div>
+        <div>
+          <div class="ach-label">ACHIEVEMENT UNLOCKED</div>
+          <div class="ach-name">BUILT A CITY ON MARS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 0:05 locked achievement (thumbnail frame at 0:06) -->
+    <div id="h-lock" class="clip layer" data-start="5.0" data-duration="2.95" data-track-index="1">
+      <div id="h-lock-in" class="card panel px" style="left: 170px; top: 470px; width: 700px; border-color: #6d6580">
+        <div class="card-icon"><svg class="px-icon" data-art="padlock" width="96" height="104"></svg></div>
+        <div class="card-label">1 ACHIEVEMENT LEFT</div>
+        <div class="card-q">???</div>
+        <div class="card-name">TRAVEL BACK<br />IN TIME</div>
+      </div>
+    </div>
+
+    <!-- 0:08 montage labels -->
+    <div id="h-l1" class="clip layer" data-start="8.05" data-duration="1.28" data-track-index="1">
+      <div id="h-l1-in" class="label px" style="top: 420px"><span class="chip">NOCLIP</span></div>
+    </div>
+    <div id="h-l2" class="clip layer" data-start="9.37" data-duration="1.31" data-track-index="1">
+      <div id="h-l2-in" class="label px" style="top: 420px"><span class="chip amber">WALL JUMP x4</span></div>
+    </div>
+    <div id="h-l3" class="clip layer" data-start="10.72" data-duration="1.26" data-track-index="1">
+      <div id="h-l3-in" class="label px" style="top: 420px"><span class="chip">CORNER CLIP</span></div>
+    </div>
+
+    <!-- 0:12 two clocks -->
+    <div id="h-clocks" class="clip layer" data-start="12.8" data-duration="3.18" data-track-index="1">
+      <div id="h-clk-a" class="clock panel px" style="left: 168px; top: 400px">
+        <div class="clock-label">EARTH</div>
+        <div class="clock-time" id="h-clk-a-t">00:00:00</div>
+        <div class="clock-rate">TIME x1.00</div>
+      </div>
+      <div id="h-clk-b" class="clock panel slow px" style="left: 548px; top: 400px; width: 330px">
+        <div class="clock-label">YOU</div>
+        <div class="clock-time" id="h-clk-b-t">00:00:00</div>
+        <div class="clock-rate">TIME x0.20</div>
+      </div>
+    </div>
+
+    <!-- 0:16 forward time travel unlocked -->
+    <div id="h-ach3" class="clip layer" data-start="16.2" data-duration="2.78" data-track-index="2">
+      <div id="h-ach3-in" class="ach panel px" style="left: 170px; top: 400px; width: 700px">
+        <div class="ach-icon"><svg class="px-icon" data-art="trophy" width="60" height="60"></svg></div>
+        <div>
+          <div class="ach-label">ACHIEVEMENT UNLOCKED</div>
+          <div class="ach-name">TIME TRAVEL (FORWARD)</div>
+        </div>
+      </div>
+    </div>
+    <div id="h-real" class="clip layer" data-start="16.75" data-duration="2.23" data-track-index="3">
+      <div id="h-real-in" class="label px" style="top: 600px"><span class="chip amber">REAL. MEASURED.</span></div>
+    </div>
+
+    <!-- 0:24 save file corrupted -->
+    <div id="h-corrupt" class="clip layer" data-start="24.1" data-duration="1.88" data-track-index="1">
+      <div id="h-corrupt-in" class="title px" style="top: 500px; font-size: 66px">
+        <span class="ln">SAVE FILE</span><span class="ln">CORRUPTED</span>
+      </div>
+      <div id="h-corrupt-sub" class="sub px" style="top: 700px">ERROR: PLAYER NEVER BORN</div>
+    </div>
+
+    <!-- 0:32 nobody came -->
+    <div id="h-nobody" class="clip layer" data-start="32.15" data-duration="1.83" data-track-index="1">
+      <div id="h-nobody-in" class="title cream px" style="top: 500px; font-size: 88px">
+        <span class="ln">NOBODY</span><span class="ln">CAME</span>
+      </div>
+    </div>
+
+    <!-- 0:36 edge of the map -->
+    <div id="h-edge" class="clip layer" data-start="36.8" data-duration="2.58" data-track-index="1">
+      <div id="h-edge-in" class="label px" style="top: 420px"><span class="chip">EDGE OF MAP</span></div>
+    </div>
+    <div id="h-seam" class="clip layer" data-start="40.2" data-duration="1.78" data-track-index="1">
+      <div id="h-seam-in" class="label px" style="top: 420px"><span class="chip amber">??? SEAM FOUND</span></div>
+    </div>
+
+    <!-- 0:42 glitch or no glitch -->
+    <div id="h-menu" class="clip layer" data-start="42.0" data-duration="3.98" data-track-index="1">
+      <div id="h-menu-head" class="menu-head px" style="top: 440px">COMMENT ONE:</div>
+      <div id="h-btn-a" class="btn primary px" style="top: 530px">GLITCH</div>
+      <div id="h-btn-b" class="btn secondary px" style="top: 700px">NO GLITCH</div>
+      <svg id="h-cursor" class="cursor px-icon" data-art="cursor" style="left: 720px; top: 600px"></svg>
+    </div>
+
+    <!-- 0:47 next part tag -->
+    <div id="h-next" class="clip layer" data-start="47.0" data-duration="2.999" data-track-index="2">
+      <div id="h-next-in" class="tag px" style="left: 150px; top: 380px; font-size: 24px; line-height: 1.6">
+        <span class="hl">NEXT: PART 2</span><br />IT KNOWS YOUR<br />NEXT MOVE
+      </div>
+    </div>
+  </div>
+  <script src="assets/kit/kit.js"></script>
+  <script>
+    (function () {
+      const K = window.ShortsKit;
+      K.paintArt(document.querySelector('[data-composition-id="hud"]') || document);
+      const tl = gsap.timeline({ paused: true });
+
+      // the PART tag is on from frame 0 so the loop point is seamless
+
+      // OUT OF BOUNDS: slam + shake
+      tl.fromTo("#h-oob-in", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "power4.out" }, 0.35);
+      K.shake(tl, "#h-oob-in", 0.47, { dur: 0.4, amp: 22, seed: 4 });
+      K.popOut(tl, "#h-oob-in", 1.85);
+
+      // achievements
+      K.toastIn(tl, "#h-ach1-in", 2.2);
+      K.toastIn(tl, "#h-ach2-in", 3.2);
+      K.toastOut(tl, "#h-ach1-in", 4.78);
+      K.toastOut(tl, "#h-ach2-in", 4.78);
+
+      // locked card: pop, then slow push-in; padlock rattles once
+      K.popIn(tl, "#h-lock-in", 5.0, { from: 0.7, dur: 0.28 });
+      tl.to("#h-lock-in", { scale: 1.12, duration: 2.6, ease: "none" }, 5.28);
+      K.shake(tl, "#h-lock-in .card-icon", 6.4, { dur: 0.3, amp: 6, seed: 9 });
+      tl.to("#h-lock-in", { opacity: 0, duration: 0.1 }, 7.83);
+
+      // montage labels
+      ["#h-l1-in", "#h-l2-in", "#h-l3-in"].forEach((s, i) => {
+        const t = [8.05, 9.37, 10.72][i];
+        K.popIn(tl, s, t, { from: 0.4, dur: 0.16 });
+        K.glitch(tl, s, t + 0.16, { dur: 0.3, amp: 10, seed: 20 + i, flicker: 0.15 });
+      });
+
+      // clocks
+      K.popIn(tl, "#h-clk-a", 12.8, { from: 0.5 });
+      K.popIn(tl, "#h-clk-b", 12.9, { from: 0.5 });
+
+      // forward time travel
+      tl.fromTo("#h-ach3-in", { y: -40, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.5)" }, 16.2);
+      tl.fromTo("#h-ach3-in", { borderColor: "#fff2c0" }, { borderColor: "#ffb000", duration: 0.4, ease: "steps(4)" }, 16.3);
+      K.popIn(tl, "#h-real-in", 16.75, { from: 1.8, dur: 0.16 });
+      K.popOut(tl, "#h-ach3-in", 18.85);
+      K.popOut(tl, "#h-real-in", 18.85);
+
+      // save file corrupted
+      tl.fromTo("#h-corrupt-in", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 24.1);
+      K.glitch(tl, "#h-corrupt-in", 24.15, { dur: 1.7, amp: 26, seed: 31, fps: 15, flicker: 0.3 });
+      tl.fromTo("#h-corrupt-sub", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 24.6);
+      K.blink(tl, "#h-corrupt-sub", 24.6, 25.9, 0.4);
+
+      // nobody came: a slow, sad fade-in
+      tl.fromTo("#h-nobody-in", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 32.15);
+      tl.to("#h-nobody-in", { scale: 1.05, duration: 1.3, ease: "none" }, 32.65);
+
+      // map edge / seam
+      K.popIn(tl, "#h-edge-in", 36.8, { from: 0.4, dur: 0.16 });
+      K.popIn(tl, "#h-seam-in", 40.2, { from: 0.4, dur: 0.16 });
+      K.glitch(tl, "#h-seam-in", 40.4, { dur: 0.4, amp: 8, seed: 41, flicker: 0.2 });
+
+      // menu: buttons drop in, cursor hovers between them
+      K.popIn(tl, "#h-menu-head", 42.0, { from: 0.6, dur: 0.16 });
+      K.popIn(tl, "#h-btn-a", 42.05, { from: 0.5 });
+      K.popIn(tl, "#h-btn-b", 42.15, { from: 0.5 });
+      tl.fromTo("#h-cursor", { x: 0, y: 0, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.1 }, 42.2);
+      const hover = [
+        [42.35, 0, -40, "#h-btn-a"],
+        [43.2, 0, 130, "#h-btn-b"],
+        [44.25, 0, -40, "#h-btn-a"],
+        [45.15, 0, 130, "#h-btn-b"],
+      ];
+      hover.forEach(([t, x, y, btn], i) => {
+        tl.to("#h-cursor", { x, y, duration: 0.18, ease: "power3.out" }, t);
+        tl.fromTo(btn, { scale: 1 }, { scale: 1.06, duration: 0.08, ease: "power2.out", immediateRender: false }, t + 0.1);
+        tl.to(btn, { scale: 1, duration: 0.25, ease: "power2.out" }, t + 0.5);
+      });
+      // drift between the two at the end: undecided
+      tl.to("#h-cursor", { y: 45, duration: 0.5, ease: "sine.inOut" }, 45.5);
+
+      // next tag
+      K.toastIn(tl, "#h-next-in", 47.0, { dx: -700 });
+
+      tl.to({}, { duration: 0.001 }, 49.999);
+      window.__timelines["hud"] = tl;
+
+      // the two clocks: derived from time on every seek (Earth fast, you slow)
+      const fmt = (s) => {
+        s = Math.floor(s);
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+        return [h, m, x].map((n) => String(n).padStart(2, "0")).join(":");
+      };
+      const a = document.getElementById("h-clk-a-t");
+      const b = document.getElementById("h-clk-b-t");
+      function clocks(t) {
+        const lt = Math.max(0, Math.min(3.2, t - 12.8));
+        a.textContent = fmt(lt * 25 * 60 * 0.2 * 5);
+        b.textContent = fmt(lt * 25 * 60 * 0.2);
+      }
+      window.addEventListener("hf-seek", (e) => clocks(e.detail.time));
+      clocks(0);
+    })();
+  </script>
+</template>

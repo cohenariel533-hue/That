@@ -1,0 +1,283 @@
+/* Shorts kit — HUD, captions and screen finish for the "universe is a game" series.
+   Palette: night #0B0A12, AI amber #FFB000, error magenta #FF3D7F, text cream #F4E9D8. */
+:root {
+  --night: #0b0a12;
+  --amber: #ffb000;
+  --magenta: #ff3d7f;
+  --cream: #f4e9d8;
+  --panel: #15121f;
+  --pixel: "Press Start 2P", monospace;
+  --caption: "Archivo Black", sans-serif;
+}
+
+/* ---------- pixel primitives ---------- */
+.px {
+  font-family: var(--pixel);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.px-icon {
+  display: block;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+.panel {
+  background: var(--panel);
+  border: 6px solid var(--amber);
+  box-shadow:
+    0 0 0 6px var(--night),
+    12px 12px 0 6px rgba(11, 10, 18, 0.85);
+}
+
+/* ---------- tags ---------- */
+.tag {
+  position: absolute;
+  padding: 12px 16px 10px;
+  font-size: 28px;
+  color: var(--cream);
+  background: rgba(11, 10, 18, 0.82);
+  border: 4px solid var(--amber);
+}
+.tag .hl {
+  color: var(--amber);
+}
+
+/* ---------- achievement popup ---------- */
+.ach {
+  position: absolute;
+  width: 560px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 22px;
+}
+.ach .ach-icon {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  background: var(--night);
+  border: 4px solid var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ach .ach-label {
+  font-size: 20px;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+.ach .ach-name {
+  font-size: 28px;
+  color: var(--cream);
+  line-height: 1.45;
+}
+.ach.locked {
+  border-color: #6d6580;
+}
+.ach.locked .ach-icon {
+  border-color: #6d6580;
+}
+.ach.locked .ach-label {
+  color: #a59cb8;
+}
+
+/* big centred card variant (locked achievement, level moments) */
+.card {
+  position: absolute;
+  text-align: center;
+  padding: 36px 30px 34px;
+}
+.card .card-icon {
+  margin: 0 auto 22px;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--night);
+  border: 6px solid #6d6580;
+}
+.card .card-label {
+  font-size: 28px;
+  color: #a59cb8;
+  margin-bottom: 18px;
+}
+.card .card-q {
+  font-size: 54px;
+  color: var(--magenta);
+  margin-bottom: 18px;
+}
+.card .card-name {
+  font-size: 30px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+/* ---------- level title / big words ---------- */
+.title {
+  position: absolute;
+  left: 120px;
+  width: 768px;
+  text-align: center;
+  font-size: 64px;
+  line-height: 1.25;
+  color: var(--magenta);
+  text-shadow:
+    6px 6px 0 var(--night),
+    -3px 0 0 var(--night),
+    3px 0 0 var(--night),
+    0 -3px 0 var(--night),
+    0 3px 0 var(--night);
+}
+.title.cream {
+  color: var(--cream);
+}
+.title.amber {
+  color: var(--amber);
+}
+.title .ln {
+  display: block;
+}
+.sub {
+  position: absolute;
+  left: 120px;
+  width: 768px;
+  text-align: center;
+  font-size: 28px;
+  color: var(--cream);
+  text-shadow: 4px 4px 0 var(--night);
+}
+.label {
+  position: absolute;
+  left: 120px;
+  width: 768px;
+  text-align: center;
+}
+.label .chip {
+  display: inline-block;
+  padding: 14px 18px 12px;
+  font-size: 32px;
+  color: var(--night);
+  background: var(--magenta);
+  box-shadow: 8px 8px 0 var(--night);
+}
+.label .chip.amber {
+  background: var(--amber);
+}
+
+/* ---------- clocks ---------- */
+.clock {
+  position: absolute;
+  width: 330px;
+  padding: 18px 16px 16px;
+  text-align: center;
+}
+.clock .clock-label {
+  font-size: 28px;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+.clock .clock-time {
+  font-size: 30px;
+  color: var(--cream);
+}
+.clock .clock-rate {
+  margin-top: 12px;
+  font-size: 20px;
+  color: #a59cb8;
+}
+.clock.slow {
+  border-color: var(--magenta);
+}
+.clock.slow .clock-label {
+  color: var(--magenta);
+}
+
+/* ---------- menu ---------- */
+.menu-head {
+  position: absolute;
+  left: 120px;
+  width: 768px;
+  text-align: center;
+  font-size: 30px;
+  color: var(--cream);
+  text-shadow: 4px 4px 0 var(--night);
+}
+.btn {
+  position: absolute;
+  left: 230px;
+  width: 620px;
+  padding: 30px 0 26px;
+  text-align: center;
+  font-size: 46px;
+  border: 6px solid var(--night);
+  box-shadow: 12px 12px 0 rgba(11, 10, 18, 0.9);
+}
+.btn.primary {
+  color: var(--night);
+  background: var(--amber);
+}
+.btn.secondary {
+  color: var(--cream);
+  background: var(--panel);
+  border-color: var(--cream);
+}
+.cursor {
+  position: absolute;
+  width: 64px;
+  height: 80px;
+}
+
+/* ---------- captions ---------- */
+.cap-box {
+  position: absolute;
+  left: 140px;
+  top: 960px;
+  width: 800px;
+  height: 280px;
+}
+.cap-group {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  font-family: var(--caption);
+  font-size: 84px;
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  color: var(--cream);
+  overflow: visible;
+}
+.cap-w {
+  display: inline-block;
+  -webkit-text-stroke: 14px var(--night);
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 var(--night);
+}
+.cap-w.key {
+  color: var(--amber);
+}
+
+/* ---------- screen finish (CRT) ---------- */
+.crt-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0 2px, rgba(0, 0, 0, 0) 2px 4px);
+  mix-blend-mode: multiply;
+}
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 78% 62% at 50% 48%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.6) 100%);
+}
+.crt-band {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  height: 260px;
+  background: linear-gradient(to bottom, rgba(244, 233, 216, 0), rgba(244, 233, 216, 0.045), rgba(244, 233, 216, 0));
+}
