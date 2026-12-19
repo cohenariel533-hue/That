@@ -20,6 +20,9 @@ Animation studio for vertical YouTube Shorts (**1080×1920, 30 fps**), built on
 | `kit/audio/synth.mjs` | Deterministic 8-bit synth (square/triangle/noise) + SFX library (bonk, chime, fanfare, glitch, whoosh, corrupt, sad note, blip, tick, charge) + WAV writer |
 | `kit/tools/build.mjs` | Builds a part: syncs the kit into it, bundles its world with esbuild, generates captions and audio |
 | `kit/tools/gen-captions.mjs` | Cue sheet (or a `transcript.json`) → captions composition |
+| `kit/tools/tts.py`, `gen-voice.mjs` | Local narrator (Kokoro-82M, open weights): script → voiceover WAV, word times, draft→voice anchors |
+| `kit/tools/warp.mjs` | Draft→voice time map (Node and the browser `window.PartWarp`, with a GSAP timeline wrapper) |
+| `kit/tools/master.mjs` | Masters a render's audio to −14 LUFS / −1.5 dBTP (gain + peak limiter), video copied |
 
 New part: copy `part1/` to `part2/`, rewrite `src/script.mjs` and `src/world.js`, then run `node kit/tools/build.mjs part2`.
 

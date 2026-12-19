@@ -151,9 +151,9 @@ const HIT_CAM = [1.0, 2.6, 9.0];
 const HIT_LOOK = [4.3, 1.8, 0];
 const HIT_FOV = 56;
 
-// S01 0.0–2.0 : crystal slams into the invisible wall
+// S01 0.0–1.2 : crystal slams into the invisible wall
 const HIT_T = 0.35;
-shot(0, 2.0, (lt, u, t) => {
+shot(0, 1.2, (lt, u, t) => {
   showSets(["island"]);
   let x;
   if (lt < HIT_T) x = 4.9 + 6 * lt;
@@ -164,6 +164,15 @@ shot(0, 2.0, (lt, u, t) => {
   look(HIT_CAM, HIT_LOOK, HIT_FOV);
   applyShake(t, 0.35 * env(lt, HIT_T, 0.01, 5), 3);
   return { flash: 0.35 * env(lt, HIT_T, 0.01, 14), flashColor: PAL.magenta, glitch: 0.5 * env(lt, HIT_T, 0.01, 10) };
+});
+
+// S01b 1.2–2.0 : slow push-in on the stunned crystal ("smarter than all of humanity")
+shot(1.2, 2.0, (lt, u, t) => {
+  showSets(["island"]);
+  crystalAt(4.8, BASE_Y, 0, t, { glow: 1.1 + 0.3 * u, spin: 0.8 });
+  A.wall.flash(0.12);
+  look(v3([1.4, 1.4, 7.0], [2.1, 1.6, 5.6], easeInOut(u)), [4.8, 1.9, 0], 50);
+  return {};
 });
 
 // S02 2.0–5.0 : it already beat the game — idle orbit
@@ -270,32 +279,42 @@ shot(14.0, 16.0, (lt, u, t) => {
   return {};
 });
 
-// S09 16.0–19.0 : orbit — achievement unlocked (forward time travel)
-shot(16.0, 19.0, (lt, u, t) => {
+// S09 16.0–17.5 : orbit — achievement unlocked (forward time travel)
+function spaceFog() {
+  scene.fog.near = 300;
+  scene.fog.far = 600;
+}
+shot(16.0, 17.5, (lt, u, t) => {
   showSets(["space"]);
   crystalOff();
   const r = A.rocket;
   r.group.visible = true;
   r.flame(t, 0.6);
-  scene.fog.near = 300;
-  scene.fog.far = 600;
-  if (lt < 1.5) {
-    A.earth.group.position.set(0, 0, 0);
-    A.earth.mesh.rotation.y = t * 0.15;
-    const a = 0.6 + lt * 0.9;
-    r.group.position.set(Math.cos(a) * 9.5, 1.2, Math.sin(a) * 9.5);
-    r.group.rotation.set(0, -a, Math.PI / 2);
-    r.group.scale.setScalar(0.7);
-    look([2, 5, 24], [0, 0, 0], 50);
-  } else {
-    const l2 = lt - 1.5;
-    r.group.scale.setScalar(1);
-    r.group.position.set(0, Math.sin(l2 * 2) * 0.15, 0);
-    r.group.rotation.set(0.2, 0.6, -Math.PI / 2 + 0.15);
-    A.earth.group.position.set(-5, -9, -16);
-    A.earth.mesh.rotation.y = t * 0.15;
-    look([2.6, 1.4, 6.5], [0.2, 0, 0], 50);
-  }
+  spaceFog();
+  A.earth.group.position.set(0, 0, 0);
+  A.earth.mesh.rotation.y = t * 0.15;
+  const a = 0.6 + lt * 0.9;
+  r.group.position.set(Math.cos(a) * 9.5, 1.2, Math.sin(a) * 9.5);
+  r.group.rotation.set(0, -a, Math.PI / 2);
+  r.group.scale.setScalar(0.7);
+  look([2, 5, 24], [0, 0, 0], 50);
+  return {};
+});
+
+// S09b 17.5–19.0 : close on the rocket coasting home ("a tiny bit younger")
+shot(17.5, 19.0, (lt, u, t) => {
+  showSets(["space"]);
+  crystalOff();
+  const r = A.rocket;
+  r.group.visible = true;
+  r.flame(t, 0.6);
+  spaceFog();
+  r.group.scale.setScalar(1);
+  r.group.position.set(0, Math.sin(lt * 2) * 0.15, 0);
+  r.group.rotation.set(0.2, 0.6, -Math.PI / 2 + 0.15);
+  A.earth.group.position.set(-5, -9, -16);
+  A.earth.mesh.rotation.y = t * 0.15;
+  look(v3([2.6, 1.4, 6.5], [2.4, 1.3, 6.0], easeInOut(u)), [0.2, 0, 0], 50);
   return {};
 });
 
@@ -308,10 +327,10 @@ shot(19.0, 21.4, (lt, u, t) => {
   scene.fog.far = 40;
   const ax = lerp(-5, -0.85, easeOut(u));
   const bx = lerp(5, 0.85, easeOut(u));
-  const step = (s) => Math.abs(Math.sin(lt * 9 + s)) * 0.08 * (1 - u * 0.8);
+  const step = (s) => Math.abs(Math.sin(lt * 9 + s)) * 0.08 * (1 - smooth(u / 0.75));
   A.pA.group.position.set(ax, PERSON_Y + step(0), 0.4);
   A.pB.group.position.set(bx, PERSON_Y + step(1), 0.4);
-  const h = smooth((lt - 1.7) / 0.4);
+  const h = smooth((u - 0.72) / 0.16);
   A.heart.group.visible = h > 0.01;
   A.heart.group.position.set(0, 2.1 + Math.sin(lt * 6) * 0.05, 0.4);
   A.heart.group.scale.set(0.7 * h, 0.6 * h, 1);
@@ -371,12 +390,22 @@ function loneBalloon(x, y, z, t) {
   b.position.set(x, y + Math.sin(t * 1.7) * 0.05, z);
   b.rotation.z = Math.sin(t * 1.3) * 0.08;
 }
-shot(26.0, 28.6, (lt, u, t) => {
+shot(26.0, 27.3, (lt, u, t) => {
   showSets(["party"]);
   crystalOff();
   partyLight(1);
   A.party.lone.visible = false;
-  look(v3([-4.3, 2.7, 4.0], [-2.4, 2.5, 4.3], easeInOut(u)), [0.3, 2.3, -3.5], 54);
+  look(v3([-4.3, 2.7, 4.0], [-3.0, 2.6, 4.2], easeInOut(u)), [0.3, 2.3, -3.5], 54);
+  return {};
+});
+
+// S13b 27.3–28.6 : drifting toward the empty table ("a party for time travelers")
+shot(27.3, 28.6, (lt, u, t) => {
+  showSets(["party"]);
+  crystalOff();
+  partyLight(1);
+  A.party.lone.visible = false;
+  look(v3([-1.4, 1.7, 2.6], [-0.7, 1.8, 2.0], easeInOut(u)), [0.4, 2.3, -4.5], 56);
   return {};
 });
 
@@ -486,18 +515,27 @@ shot(48.0, 50.0, (lt, u, t) => {
 });
 
 // ------------------------------------------------------------- draw
+// Shots are laid out in draft seconds; window.PartWarp (assets/warp.js, from the
+// voice timing) moves every cut onto the narration. Inside a shot, time runs at
+// real speed (lt) so hits, launches and falls keep their snap, while u spans the
+// whole stretched shot so camera moves fill it.
+const WARP = window.PartWarp || { W: (d) => d, total: 50 };
+for (const s of SHOTS) {
+  s.r0 = WARP.W(s.t0);
+  s.r1 = WARP.W(s.t1);
+}
+const LOOP_END = SHOTS[SHOTS.length - 1].r1;
 function draw(t) {
   if (!A) return;
-  t = clamp(t, 0, 49.999);
+  t = clamp(t, 0, LOOP_END - 0.001);
   resetCommon();
   let s = SHOTS[SHOTS.length - 1];
-  for (const sh of SHOTS) if (t >= sh.t0 && t < sh.t1) { s = sh; break; }
-  const lt = t - s.t0;
-  const u = clamp(lt / (s.t1 - s.t0));
+  for (const sh of SHOTS) if (t >= sh.r0 && t < sh.r1) { s = sh; break; }
+  const lt = t - s.r0;
+  const u = clamp(lt / (s.r1 - s.r0));
   const fx = s.fn(lt, u, t) || {};
   // a 2-frame digital hiccup on every cut
-  const sinceCut = lt;
-  if (sinceCut < 2 / 30 && s.t0 > 0) fx.glitch = Math.max(fx.glitch || 0, 0.25);
+  if (lt < 2 / 30 && s.t0 > 0) fx.glitch = Math.max(fx.glitch || 0, 0.25);
   fx.time = t;
   ps1.render(scene, camera, fx);
 }

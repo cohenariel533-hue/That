@@ -6,14 +6,16 @@
   <div id="root" data-composition-id="finish" data-width="1080" data-height="1920">
     <div id="crt-vignette" class="crt-vignette"></div>
     <div id="crt-scan" class="crt-scan"></div>
-    <div id="crt-band" class="crt-band"></div>
+    <div id="crt-band" class="crt-band" data-layout-allow-overflow></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       // a faint rolling bar, like an old TV: one pass every 5 s (finite)
-      for (let i = 0; i < 10; i++) {
-        tl.fromTo("#crt-band", { y: -300 }, { y: 1960, duration: 5, ease: "none", immediateRender: i === 0 }, i * 5);
+      const total = (window.PartWarp && window.PartWarp.total) || 50;
+      const n = Math.max(1, Math.round(total / 5)), pass = total / n; // whole passes, so the loop is seamless
+      for (let i = 0; i < n; i++) {
+        tl.fromTo("#crt-band", { y: -300 }, { y: 1960, duration: pass, ease: "none", immediateRender: i === 0 }, i * pass);
       }
       window.__timelines["finish"] = tl;
     })();

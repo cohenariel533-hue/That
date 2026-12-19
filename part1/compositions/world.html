@@ -8,6 +8,6 @@
   </div>
   <script src="assets/world.bundle.js"></script>
   <script>
-    window.__timelines["world"] = gsap.timeline({ paused: true }).to({}, { duration: 50 });
+    window.__timelines["world"] = gsap.timeline({ paused: true }).to({}, { duration: (window.PartWarp && window.PartWarp.total) || 50 });
   </script>
 </template>

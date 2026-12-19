@@ -1,3 +1,5 @@
 node_modules/
 # HyperFrames working state (snapshots, check reports, caches)
 .hyperframes/
+.venv/
+out/*.raw.mp4

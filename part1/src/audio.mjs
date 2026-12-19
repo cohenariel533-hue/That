@@ -1,14 +1,37 @@
 #!/usr/bin/env node
 // Part 1 audio: an original chiptune bed + 8-bit effects, written from the cue sheet.
 //   node part1/src/audio.mjs  ->  part1/assets/audio/music.wav, sfx.wav
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { meta, sfx as cues, music as sections } from "./script.mjs";
+import { meta, timing, sfx as draftCues, music as draftSections } from "./script.mjs";
+import { makeWarp } from "../../kit/tools/warp.mjs";
 import { SR, buffer, tone, noise, lowpass, gain, silence, crushRange, writeWav, mtof, mulberry32, SFX } from "../../kit/audio/synth.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(here, "../assets/audio");
 const D = meta.duration;
+
+// ---------------------------------------------------------------- timing
+// Cues are written in draft seconds. W moves them onto the voice (as the HUD
+// moves); Ws keeps a cue at its real offset from the start of its shot, so a
+// hit or a launch sounds exactly where the picture has it (as world.js does).
+const warp = makeWarp(timing ? timing.anchors : [[0, 0], [50, 50]]);
+const W = warp.W;
+const worldSrc = fs.readFileSync(path.join(here, "world.js"), "utf8");
+const cuts = [...worldSrc.matchAll(/^shot\(([\d.]+),\s*([\d.]+)/gm)].map((m) => [+m[1], +m[2]]);
+function Ws(d) {
+  const c = cuts.find(([a, b]) => d >= a && d < b) || cuts[cuts.length - 1];
+  return W(c[0]) + Math.min(d - c[0], W(c[1]) - W(c[0]) - 0.03);
+}
+// Effects that belong to a HUD pop (or the menu cursor) follow the HUD.
+const HUD_SFX = new Set(["chime", "fanfare", "blip", "tick"]);
+const cues = draftCues.map(([t, name, o]) => {
+  const opts = { ...(o || {}) };
+  if (opts.end != null) opts.end = W(opts.end);
+  return [HUD_SFX.has(name) ? W(t) : Ws(t), name, opts];
+});
+const sections = draftSections.map(([a, b, k]) => [W(a), W(b), k]);
 
 // ---------------------------------------------------------------- music
 const music = buffer(D);
@@ -145,11 +168,11 @@ for (const [s, e, kind] of sections) {
   else if (kind === "groove-tense") groove(s, e, { tense: true, arpVol: 0.07 });
 }
 // corrupted save: crush the bed at the end of the warp
-crushRange(music, 24.2, 26.0, 7, 4);
+crushRange(music, Ws(24.2), W(26.0), 7, 4);
 // one beat of total silence before the punchline, and nothing until the sad note
-silence(music, 31.0, 34.0, 0.04);
+silence(music, W(31.0), W(34.0), 0.04);
 // music swells in after the hum (fade edges so cuts don't click)
-gain(music, 5.0, 5.15, (u) => 0.4 + 0.6 * u);
+gain(music, W(5.0), W(5.0) + 0.15, (u) => 0.4 + 0.6 * u);
 
 // ---------------------------------------------------------------- effects
 const fx = buffer(D);
@@ -157,7 +180,49 @@ for (const [t, name, opts] of cues) {
   if (!SFX[name]) throw new Error("unknown sfx " + name);
   SFX[name](fx, t, opts || {});
 }
-silence(fx, 31.0, 32.2, 0.03);
+silence(fx, W(31.0), W(32.2) - 0.02, 0.03);
+
+// ---------------------------------------------------------------- ducking
+// Dip the music under the narrator (about -6 dB), with a soft attack/release.
+const voicePath = path.join(here, "../assets/voiceover.wav");
+if (fs.existsSync(voicePath)) {
+  const v = readWavMono(voicePath);
+  const hop = Math.round(v.rate * 0.02);
+  const env = [];
+  for (let i = 0; i < v.data.length; i += hop) {
+    let sum = 0;
+    for (let j = i; j < Math.min(i + hop, v.data.length); j++) sum += v.data[j] * v.data[j];
+    env.push(Math.sqrt(sum / hop) > 0.02 ? 1 : 0);
+  }
+  // hold 0.25 s, then smooth: attack 60 ms, release 350 ms
+  const held = env.map((_, i) => (env.slice(Math.max(0, i - 12), i + 1).some((x) => x) ? 1 : 0));
+  const g = new Float32Array(held.length);
+  let cur = 0;
+  for (let i = 0; i < held.length; i++) {
+    const k = held[i] > cur ? 0.02 / 0.06 : 0.02 / 0.35;
+    cur += (held[i] - cur) * Math.min(1, k);
+    g[i] = 1 - 0.5 * cur; // -6 dB at full duck
+  }
+  for (let i = 0; i < music.length; i++) {
+    const x = i / SR / 0.02;
+    const k = Math.floor(x);
+    music[i] *= k >= g.length - 1 ? 1 : g[k] + (g[k + 1] - g[k]) * (x - k);
+  }
+}
+function readWavMono(file) {
+  const b = fs.readFileSync(file);
+  let off = 12, rate = 0, ch = 1, bits = 16, data = null;
+  while (off < b.length) {
+    const id = b.toString("ascii", off, off + 4), size = b.readUInt32LE(off + 4);
+    if (id === "fmt ") { ch = b.readUInt16LE(off + 10); rate = b.readUInt32LE(off + 12); bits = b.readUInt16LE(off + 22); }
+    if (id === "data") data = b.subarray(off + 8, off + 8 + size);
+    off += 8 + size + (size % 2);
+  }
+  if (bits !== 16) throw new Error("voice wav must be PCM16");
+  const n = data.length / 2 / ch, out = new Float32Array(n);
+  for (let i = 0; i < n; i++) out[i] = data.readInt16LE(i * 2 * ch) / 32768;
+  return { rate, data: out };
+}
 
 // ---------------------------------------------------------------- write
 const m = writeWav(path.join(outDir, "music.wav"), music, { peakDb: -9, normalize: true });

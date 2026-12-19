@@ -1,0 +1,910 @@
+{
+ "words": [
+  {
+   "text": "This",
+   "start": 0.55,
+   "end": 0.832,
+   "line": 0
+  },
+  {
+   "text": "AI",
+   "start": 0.832,
+   "end": 1.207,
+   "line": 0
+  },
+  {
+   "text": "just",
+   "start": 1.207,
+   "end": 1.676,
+   "line": 0
+  },
+  {
+   "text": "hit",
+   "start": 1.676,
+   "end": 1.958,
+   "line": 0
+  },
+  {
+   "text": "a",
+   "start": 1.958,
+   "end": 2.146,
+   "line": 0
+  },
+  {
+   "text": "wall.",
+   "start": 2.146,
+   "end": 2.427,
+   "line": 0
+  },
+  {
+   "text": "And",
+   "start": 2.747,
+   "end": 2.98,
+   "line": 0
+  },
+  {
+   "text": "it's",
+   "start": 2.98,
+   "end": 3.214,
+   "line": 0
+  },
+  {
+   "text": "smarter",
+   "start": 3.214,
+   "end": 3.68,
+   "line": 0
+  },
+  {
+   "text": "than",
+   "start": 3.68,
+   "end": 3.913,
+   "line": 0
+  },
+  {
+   "text": "all",
+   "start": 3.913,
+   "end": 4.068,
+   "line": 0
+  },
+  {
+   "text": "of",
+   "start": 4.068,
+   "end": 4.224,
+   "line": 0
+  },
+  {
+   "text": "humanity.",
+   "start": 4.224,
+   "end": 4.923,
+   "line": 0
+  },
+  {
+   "text": "It",
+   "start": 5.223,
+   "end": 5.418,
+   "line": 1
+  },
+  {
+   "text": "cured",
+   "start": 5.418,
+   "end": 5.905,
+   "line": 1
+  },
+  {
+   "text": "every",
+   "start": 5.905,
+   "end": 6.294,
+   "line": 1
+  },
+  {
+   "text": "disease.",
+   "start": 6.294,
+   "end": 6.781,
+   "line": 1
+  },
+  {
+   "text": "It",
+   "start": 7.101,
+   "end": 7.278,
+   "line": 1
+  },
+  {
+   "text": "built",
+   "start": 7.278,
+   "end": 7.634,
+   "line": 1
+  },
+  {
+   "text": "a",
+   "start": 7.634,
+   "end": 7.812,
+   "line": 1
+  },
+  {
+   "text": "city",
+   "start": 7.812,
+   "end": 8.167,
+   "line": 1
+  },
+  {
+   "text": "on",
+   "start": 8.167,
+   "end": 8.345,
+   "line": 1
+  },
+  {
+   "text": "Mars.",
+   "start": 8.345,
+   "end": 8.701,
+   "line": 1
+  },
+  {
+   "text": "Only",
+   "start": 9.001,
+   "end": 9.417,
+   "line": 2
+  },
+  {
+   "text": "one",
+   "start": 9.417,
+   "end": 9.667,
+   "line": 2
+  },
+  {
+   "text": "thing",
+   "start": 9.667,
+   "end": 9.916,
+   "line": 2
+  },
+  {
+   "text": "is",
+   "start": 9.916,
+   "end": 10.083,
+   "line": 2
+  },
+  {
+   "text": "still",
+   "start": 10.083,
+   "end": 10.416,
+   "line": 2
+  },
+  {
+   "text": "locked:",
+   "start": 10.416,
+   "end": 10.521,
+   "line": 2
+  },
+  {
+   "text": "traveling",
+   "start": 10.561,
+   "end": 11.665,
+   "line": 2
+  },
+  {
+   "text": "back",
+   "start": 11.665,
+   "end": 11.914,
+   "line": 2
+  },
+  {
+   "text": "in",
+   "start": 11.914,
+   "end": 12.081,
+   "line": 2
+  },
+  {
+   "text": "time.",
+   "start": 12.081,
+   "end": 12.414,
+   "line": 2
+  },
+  {
+   "text": "So",
+   "start": 12.764,
+   "end": 13.01,
+   "line": 3
+  },
+  {
+   "text": "it",
+   "start": 13.01,
+   "end": 13.174,
+   "line": 3
+  },
+  {
+   "text": "does",
+   "start": 13.174,
+   "end": 13.42,
+   "line": 3
+  },
+  {
+   "text": "what",
+   "start": 13.42,
+   "end": 13.666,
+   "line": 3
+  },
+  {
+   "text": "gamers",
+   "start": 13.666,
+   "end": 14.157,
+   "line": 3
+  },
+  {
+   "text": "do.",
+   "start": 14.157,
+   "end": 14.321,
+   "line": 3
+  },
+  {
+   "text": "It",
+   "start": 14.641,
+   "end": 14.793,
+   "line": 3
+  },
+  {
+   "text": "hunts",
+   "start": 14.793,
+   "end": 15.173,
+   "line": 3
+  },
+  {
+   "text": "for",
+   "start": 15.173,
+   "end": 15.401,
+   "line": 3
+  },
+  {
+   "text": "a",
+   "start": 15.401,
+   "end": 15.553,
+   "line": 3
+  },
+  {
+   "text": "glitch",
+   "start": 15.553,
+   "end": 15.932,
+   "line": 3
+  },
+  {
+   "text": "in",
+   "start": 15.932,
+   "end": 16.084,
+   "line": 3
+  },
+  {
+   "text": "the",
+   "start": 16.084,
+   "end": 16.236,
+   "line": 3
+  },
+  {
+   "text": "rules.",
+   "start": 16.236,
+   "end": 16.54,
+   "line": 3
+  },
+  {
+   "text": "Going",
+   "start": 16.84,
+   "end": 17.3,
+   "line": 4
+  },
+  {
+   "text": "forward",
+   "start": 17.3,
+   "end": 17.852,
+   "line": 4
+  },
+  {
+   "text": "is",
+   "start": 17.852,
+   "end": 18.036,
+   "line": 4
+  },
+  {
+   "text": "easy.",
+   "start": 18.036,
+   "end": 18.312,
+   "line": 4
+  },
+  {
+   "text": "Fly",
+   "start": 18.632,
+   "end": 18.952,
+   "line": 4
+  },
+  {
+   "text": "close",
+   "start": 18.952,
+   "end": 19.351,
+   "line": 4
+  },
+  {
+   "text": "to",
+   "start": 19.351,
+   "end": 19.511,
+   "line": 4
+  },
+  {
+   "text": "light",
+   "start": 19.511,
+   "end": 19.83,
+   "line": 4
+  },
+  {
+   "text": "speed,",
+   "start": 19.83,
+   "end": 20.112,
+   "line": 4
+  },
+  {
+   "text": "and",
+   "start": 20.392,
+   "end": 20.629,
+   "line": 4
+  },
+  {
+   "text": "your",
+   "start": 20.629,
+   "end": 20.869,
+   "line": 4
+  },
+  {
+   "text": "clock",
+   "start": 20.869,
+   "end": 21.188,
+   "line": 4
+  },
+  {
+   "text": "ticks",
+   "start": 21.188,
+   "end": 21.508,
+   "line": 4
+  },
+  {
+   "text": "slower",
+   "start": 21.508,
+   "end": 21.907,
+   "line": 4
+  },
+  {
+   "text": "than",
+   "start": 21.907,
+   "end": 22.147,
+   "line": 4
+  },
+  {
+   "text": "Earth's.",
+   "start": 22.147,
+   "end": 22.387,
+   "line": 4
+  },
+  {
+   "text": "That's",
+   "start": 22.687,
+   "end": 23.167,
+   "line": 5
+  },
+  {
+   "text": "real.",
+   "start": 23.167,
+   "end": 23.647,
+   "line": 5
+  },
+  {
+   "text": "Astronauts",
+   "start": 23.967,
+   "end": 24.72,
+   "line": 5
+  },
+  {
+   "text": "come",
+   "start": 24.72,
+   "end": 24.971,
+   "line": 5
+  },
+  {
+   "text": "home",
+   "start": 24.971,
+   "end": 25.306,
+   "line": 5
+  },
+  {
+   "text": "from",
+   "start": 25.306,
+   "end": 25.641,
+   "line": 5
+  },
+  {
+   "text": "space",
+   "start": 25.641,
+   "end": 26.06,
+   "line": 5
+  },
+  {
+   "text": "a",
+   "start": 26.06,
+   "end": 26.227,
+   "line": 5
+  },
+  {
+   "text": "tiny",
+   "start": 26.227,
+   "end": 26.646,
+   "line": 5
+  },
+  {
+   "text": "bit",
+   "start": 26.646,
+   "end": 26.897,
+   "line": 5
+  },
+  {
+   "text": "younger.",
+   "start": 26.897,
+   "end": 27.316,
+   "line": 5
+  },
+  {
+   "text": "But",
+   "start": 27.666,
+   "end": 27.877,
+   "line": 6
+  },
+  {
+   "text": "going",
+   "start": 27.877,
+   "end": 28.23,
+   "line": 6
+  },
+  {
+   "text": "back",
+   "start": 28.23,
+   "end": 28.441,
+   "line": 6
+  },
+  {
+   "text": "breaks",
+   "start": 28.441,
+   "end": 28.864,
+   "line": 6
+  },
+  {
+   "text": "the",
+   "start": 28.864,
+   "end": 29.005,
+   "line": 6
+  },
+  {
+   "text": "game.",
+   "start": 29.005,
+   "end": 29.287,
+   "line": 6
+  },
+  {
+   "text": "Stop",
+   "start": 29.607,
+   "end": 29.888,
+   "line": 6
+  },
+  {
+   "text": "your",
+   "start": 29.888,
+   "end": 30.098,
+   "line": 6
+  },
+  {
+   "text": "grandparents",
+   "start": 30.098,
+   "end": 30.94,
+   "line": 6
+  },
+  {
+   "text": "from",
+   "start": 30.94,
+   "end": 31.221,
+   "line": 6
+  },
+  {
+   "text": "meeting,",
+   "start": 31.221,
+   "end": 31.627,
+   "line": 6
+  },
+  {
+   "text": "and",
+   "start": 31.667,
+   "end": 31.993,
+   "line": 6
+  },
+  {
+   "text": "you're",
+   "start": 31.993,
+   "end": 32.203,
+   "line": 6
+  },
+  {
+   "text": "never",
+   "start": 32.203,
+   "end": 32.484,
+   "line": 6
+  },
+  {
+   "text": "born.",
+   "start": 32.484,
+   "end": 32.765,
+   "line": 6
+  },
+  {
+   "text": "So",
+   "start": 33.085,
+   "end": 33.38,
+   "line": 6
+  },
+  {
+   "text": "who",
+   "start": 33.38,
+   "end": 33.577,
+   "line": 6
+  },
+  {
+   "text": "stopped",
+   "start": 33.577,
+   "end": 34.069,
+   "line": 6
+  },
+  {
+   "text": "them?",
+   "start": 34.069,
+   "end": 34.365,
+   "line": 6
+  },
+  {
+   "text": "Stephen",
+   "start": 34.715,
+   "end": 35.213,
+   "line": 7
+  },
+  {
+   "text": "Hawking",
+   "start": 35.213,
+   "end": 35.629,
+   "line": 7
+  },
+  {
+   "text": "tested",
+   "start": 35.629,
+   "end": 36.127,
+   "line": 7
+  },
+  {
+   "text": "it.",
+   "start": 36.127,
+   "end": 36.293,
+   "line": 7
+  },
+  {
+   "text": "He",
+   "start": 36.613,
+   "end": 36.768,
+   "line": 7
+  },
+  {
+   "text": "threw",
+   "start": 36.768,
+   "end": 36.999,
+   "line": 7
+  },
+  {
+   "text": "a",
+   "start": 36.999,
+   "end": 37.154,
+   "line": 7
+  },
+  {
+   "text": "party",
+   "start": 37.154,
+   "end": 37.54,
+   "line": 7
+  },
+  {
+   "text": "for",
+   "start": 37.54,
+   "end": 37.771,
+   "line": 7
+  },
+  {
+   "text": "time",
+   "start": 37.771,
+   "end": 38.08,
+   "line": 7
+  },
+  {
+   "text": "travelers,",
+   "start": 38.08,
+   "end": 38.813,
+   "line": 7
+  },
+  {
+   "text": "and",
+   "start": 39.053,
+   "end": 39.161,
+   "line": 7
+  },
+  {
+   "text": "sent",
+   "start": 39.161,
+   "end": 39.47,
+   "line": 7
+  },
+  {
+   "text": "the",
+   "start": 39.47,
+   "end": 39.624,
+   "line": 7
+  },
+  {
+   "text": "invitations",
+   "start": 39.624,
+   "end": 40.474,
+   "line": 7
+  },
+  {
+   "text": "after",
+   "start": 40.474,
+   "end": 40.782,
+   "line": 7
+  },
+  {
+   "text": "it",
+   "start": 40.782,
+   "end": 40.937,
+   "line": 7
+  },
+  {
+   "text": "was",
+   "start": 40.937,
+   "end": 41.169,
+   "line": 7
+  },
+  {
+   "text": "over.",
+   "start": 41.169,
+   "end": 41.477,
+   "line": 7
+  },
+  {
+   "text": "Nobody",
+   "start": 42.727,
+   "end": 43.393,
+   "line": 8
+  },
+  {
+   "text": "came.",
+   "start": 43.393,
+   "end": 43.773,
+   "line": 8
+  },
+  {
+   "text": "Maybe",
+   "start": 44.223,
+   "end": 44.686,
+   "line": 9
+  },
+  {
+   "text": "the",
+   "start": 44.686,
+   "end": 44.872,
+   "line": 9
+  },
+  {
+   "text": "past",
+   "start": 44.872,
+   "end": 45.243,
+   "line": 9
+  },
+  {
+   "text": "is",
+   "start": 45.243,
+   "end": 45.428,
+   "line": 9
+  },
+  {
+   "text": "locked",
+   "start": 45.428,
+   "end": 45.799,
+   "line": 9
+  },
+  {
+   "text": "for",
+   "start": 45.799,
+   "end": 46.078,
+   "line": 9
+  },
+  {
+   "text": "good.",
+   "start": 46.078,
+   "end": 46.356,
+   "line": 9
+  },
+  {
+   "text": "Or",
+   "start": 46.676,
+   "end": 46.848,
+   "line": 9
+  },
+  {
+   "text": "maybe",
+   "start": 46.848,
+   "end": 47.277,
+   "line": 9
+  },
+  {
+   "text": "there's",
+   "start": 47.277,
+   "end": 47.621,
+   "line": 9
+  },
+  {
+   "text": "a",
+   "start": 47.621,
+   "end": 47.793,
+   "line": 9
+  },
+  {
+   "text": "glitch",
+   "start": 47.793,
+   "end": 48.222,
+   "line": 9
+  },
+  {
+   "text": "we're",
+   "start": 48.222,
+   "end": 48.48,
+   "line": 9
+  },
+  {
+   "text": "not",
+   "start": 48.48,
+   "end": 48.738,
+   "line": 9
+  },
+  {
+   "text": "smart",
+   "start": 48.738,
+   "end": 49.167,
+   "line": 9
+  },
+  {
+   "text": "enough",
+   "start": 49.167,
+   "end": 49.511,
+   "line": 9
+  },
+  {
+   "text": "to",
+   "start": 49.511,
+   "end": 49.683,
+   "line": 9
+  },
+  {
+   "text": "see.",
+   "start": 49.683,
+   "end": 49.855,
+   "line": 9
+  },
+  {
+   "text": "So",
+   "start": 50.205,
+   "end": 50.493,
+   "line": 10
+  },
+  {
+   "text": "what",
+   "start": 50.493,
+   "end": 50.781,
+   "line": 10
+  },
+  {
+   "text": "do",
+   "start": 50.781,
+   "end": 50.973,
+   "line": 10
+  },
+  {
+   "text": "you",
+   "start": 50.973,
+   "end": 51.165,
+   "line": 10
+  },
+  {
+   "text": "think?",
+   "start": 51.165,
+   "end": 51.549,
+   "line": 10
+  },
+  {
+   "text": "Glitch,",
+   "start": 51.869,
+   "end": 52.129,
+   "line": 10
+  },
+  {
+   "text": "or",
+   "start": 52.189,
+   "end": 52.651,
+   "line": 10
+  },
+  {
+   "text": "no",
+   "start": 52.651,
+   "end": 52.886,
+   "line": 10
+  },
+  {
+   "text": "glitch?",
+   "start": 52.886,
+   "end": 53.277,
+   "line": 10
+  },
+  {
+   "text": "Because",
+   "start": 53.577,
+   "end": 53.974,
+   "line": 11
+  },
+  {
+   "text": "if",
+   "start": 53.974,
+   "end": 54.133,
+   "line": 11
+  },
+  {
+   "text": "there",
+   "start": 54.133,
+   "end": 54.371,
+   "line": 11
+  },
+  {
+   "text": "is",
+   "start": 54.371,
+   "end": 54.53,
+   "line": 11
+  },
+  {
+   "text": "one...",
+   "start": 54.53,
+   "end": 54.768,
+   "line": 11
+  },
+  {
+   "text": "this",
+   "start": 55.556,
+   "end": 55.857,
+   "line": 11
+  },
+  {
+   "text": "AI",
+   "start": 55.857,
+   "end": 56.259,
+   "line": 11
+  },
+  {
+   "text": "will",
+   "start": 56.259,
+   "end": 56.56,
+   "line": 11
+  },
+  {
+   "text": "find",
+   "start": 56.56,
+   "end": 57.062,
+   "line": 11
+  },
+  {
+   "text": "it.",
+   "start": 57.062,
+   "end": 57.263,
+   "line": 11
+  }
+ ]
+}
